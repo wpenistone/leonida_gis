@@ -304,22 +304,28 @@ def build_qgis_project():
     ET.SubElement(desrs, "ellipsoidacronym").text = "EPSG:7030"
     ET.SubElement(desrs, "geographicflag").text = "false"
 
-    # Snapping Settings - Advanced per-layer snapping:
-    # Snaps ONLY to active human work layers (roads, rail, restrictions, waterways, landmarks).
-    # Snapping to topological/cartographic layers (contours, bathymetry, buildings, vegetation) is strictly disabled.
+    # Snapping Settings - Advanced per-layer snapping for road-network digitizing:
+    # Snaps ONLY to the line networks (roads, rail). Everything else
+    # (landmarks, sections, water, areas, restrictions, cartography) is
+    # disabled as a snap source so points/polygons can't steal road vertices.
+    # Tolerance is in PIXELS (unit 0), stable at every zoom on the game CRS;
+    # map-unit tolerance is unreliable when the CRS unit is not meters.
+    # NOTE: topological editing, tracing, toolbars, vertex markers and
+    # rubberband are session/app-level QGIS state, not project XML keys in
+    # this schema - toggle topological editing on per session via the
+    # Snapping toolbar. Intersection + self-snapping flags below persist.
     snap_elem = ET.SubElement(qgis_elem, "snapping-settings", {
         "enabled": "1",
         "mode": "3", # Advanced Configuration (snaps only to checked work layers)
-        "type": "3", # VertexAndSegment
-        "tolerance": "15.0",
-        "unit": "1", # ProjectUnits (meters)
+        "type": "3", # VertexAndSegment (line ends are vertices, so covered)
+        "tolerance": "12.0",
+        "unit": "0", # Pixels
         "intersection-snapping": "1",
         "topological-editing": "0"
     })
     indiv_snap = ET.SubElement(snap_elem, "individual-layer-settings")
     work_layer_ids = {
-        "work_roads_network", "work_rail_network", "work_restrictions",
-        "work_waterways", "work_landmarks", "work_areas_landuse"
+        "work_roads_network", "work_rail_network"
     }
     for spec_id, _, _, _, _, _, prov in layer_specs:
         if prov != "gdal":
@@ -328,8 +334,8 @@ def build_qgis_project():
                 "id": spec_id,
                 "enabled": "1" if is_work else "0",
                 "type": "3" if is_work else "0",
-                "tolerance": "15.0" if is_work else "0.0",
-                "units": "1",
+                "tolerance": "12.0" if is_work else "0.0",
+                "units": "0",
                 "minScale": "0",
                 "maxScale": "0"
             })

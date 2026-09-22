@@ -116,7 +116,7 @@ TUNNEL_FILL_COLOR_EXPR = """CASE
   WHEN "highway" IN ('residential', 'unclassified', 'road') THEN '#f2f2f2'
   WHEN "highway" = 'living_street' THEN '#f5f5f5'
   WHEN "highway" = 'pedestrian' THEN '#e8e8ef'
-  WHEN "highway" = 'service' THEN '#f5f5f5'
+  WHEN "highway" = 'service' THEN '#f2f2f2'
   WHEN "highway" = 'track' THEN '#996600'
   WHEN "highway" IN ('footway', 'path', 'steps') THEN '#fa8072'
   WHEN "highway" = 'cycleway' THEN '#0000ff'
@@ -132,7 +132,7 @@ CASING_COLOR_EXPR = """CASE
   WHEN "highway" IN ('residential', 'unclassified', 'road') THEN '#bbbbbb'
   WHEN "highway" = 'living_street' THEN '#bbbbbb'
   WHEN "highway" = 'pedestrian' THEN '#999999'
-  WHEN "highway" = 'service' THEN '#cfcfcf'
+  WHEN "highway" = 'service' THEN '#bbbbbb'
   ELSE '#00000000'
 END"""
 
@@ -142,9 +142,9 @@ TUNNEL_CASING_COLOR_EXPR = """CASE
   WHEN "highway" IN ('primary', 'primary_link') THEN '#a06b00'
   WHEN "highway" IN ('secondary', 'secondary_link') THEN '#707d05'
   WHEN "highway" IN ('tertiary', 'tertiary_link') THEN '#8f8f8f'
-  WHEN "highway" IN ('residential', 'unclassified', 'road') THEN '#999999'
-  WHEN "highway" IN ('living_street', 'pedestrian') THEN '#999999'
-  WHEN "highway" = 'service' THEN '#aaaaaa'
+  WHEN "highway" IN ('residential', 'unclassified', 'road') THEN '#bbbbbb'
+  WHEN "highway" IN ('living_street', 'pedestrian') THEN '#bbbbbb'
+  WHEN "highway" = 'service' THEN '#bbbbbb'
   WHEN "highway" = 'track' THEN '#996600'
   ELSE '#999999'
 END"""
@@ -451,12 +451,14 @@ ORDER_BY_EXPR = """CASE
   WHEN "highway" = 'trunk' THEN 9
   WHEN "highway" = 'primary' AND coalesce(to_string("link"), '') NOT IN ('yes', '1') THEN 8
   WHEN "highway" = 'primary' THEN 7
-  WHEN "highway" = 'secondary' THEN 6
-  WHEN "highway" = 'tertiary' THEN 5
-  WHEN "highway" IN ('residential', 'unclassified', 'road') THEN 4
-  WHEN "highway" IN ('living_street', 'pedestrian') THEN 3
-  WHEN "highway" = 'service' THEN 2
-  ELSE 1
+  WHEN "highway" = 'secondary' AND coalesce(to_string("link"), '') NOT IN ('yes', '1') THEN 6
+  WHEN "highway" = 'secondary' THEN 5
+  WHEN "highway" = 'tertiary' AND coalesce(to_string("link"), '') NOT IN ('yes', '1') THEN 4
+  WHEN "highway" = 'tertiary' THEN 3
+  WHEN "highway" IN ('residential', 'unclassified', 'road') THEN 2
+  WHEN "highway" IN ('living_street', 'pedestrian') THEN 1
+  WHEN "highway" = 'service' THEN 0
+  ELSE -1
 END"""
 
 CHEVRON_TIER_RE = re.compile(
@@ -680,15 +682,10 @@ def configure_form_settings(layer):
         "highway": QgsEditorWidgetSetup("ValueMap", {
             "map": [
                 {"Motorway": "motorway"},
-                {"Motorway Link": "motorway_link"},
                 {"Trunk": "trunk"},
-                {"Trunk Link": "trunk_link"},
                 {"Primary": "primary"},
-                {"Primary Link": "primary_link"},
                 {"Secondary": "secondary"},
-                {"Secondary Link": "secondary_link"},
                 {"Tertiary": "tertiary"},
-                {"Tertiary Link": "tertiary_link"},
                 {"Unclassified": "unclassified"},
                 {"Residential": "residential"},
                 {"Living Street": "living_street"},
@@ -711,12 +708,9 @@ def configure_form_settings(layer):
             "CheckedState": "yes",
             "UncheckedState": "no",
         }),
-        "oneway": QgsEditorWidgetSetup("ValueMap", {
-            "map": [
-                {"Two-Way": "no"},
-                {"One-Way (Forward)": "yes"},
-                {"One-Way (Reverse)": "-1"},
-            ]
+        "oneway": QgsEditorWidgetSetup("CheckBox", {
+            "CheckedState": "yes",
+            "UncheckedState": "no",
         }),
         "surface": QgsEditorWidgetSetup("ValueMap", {
             "map": [

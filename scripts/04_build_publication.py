@@ -27,9 +27,7 @@ from config import (
 )
 
 def build_publication():
-    print(">>> [Step 03] Building publication release deliverables...")
-
-    # 1. GeoJSON Master Layers
+    print(">>> [Step 03] Building publication release deliverables...")    # 1. GeoJSON Master Layers
     master_mappings = {
         "counties.geojson": os.path.join(DERIVED_DIR, "counties_dissolved.geojson"),
         "sections.geojson": WORK_SECTIONS_PATH,
@@ -77,6 +75,30 @@ def build_publication():
             subset.to_file(os.path.join(PUB_GEOJSON_BY_COUNTY_DIR, out_name), driver="GeoJSON")
 
     print(f"  Published county splits in publication/geojson/by_county/")
+
+    # 2b. OSM export mapping for roads: project-native `highway=<base>` +
+    # `link=yes` becomes canonical OSM `highway=<base>_link` in publication
+    # deliverables (work layers and derived intermediates stay native).
+    # The `link` column is kept as provenance for downstream consumers.
+    LINKABLE_HIGHWAYS = {"motorway", "trunk", "primary", "secondary", "tertiary"}
+    pub_roads = [
+        os.path.join(PUB_GEOJSON_DIR, n)
+        for n in ("roads.geojson", "roads_oneway.geojson", "roads_bidi.geojson")
+    ]
+    pub_roads += glob.glob(os.path.join(PUB_GEOJSON_BY_COUNTY_DIR, "roads_*.geojson"))
+    for rp in pub_roads:
+        if not os.path.exists(rp):
+            continue
+        gdf = gpd.read_file(rp)
+        if "highway" not in gdf.columns or "link" not in gdf.columns:
+            continue
+        is_link = (gdf["link"].astype(str).str.lower().isin(["yes", "1", "true"])
+                   & gdf["highway"].isin(LINKABLE_HIGHWAYS))
+        n_mapped = int(is_link.sum())
+        if n_mapped:
+            gdf.loc[is_link, "highway"] = gdf.loc[is_link, "highway"] + "_link"
+            gdf.to_file(rp, driver="GeoJSON")
+        print(f"  OSM link mapping: {os.path.basename(rp)} ({n_mapped} ramps -> *_link)")
 
     # 3. Master GeoPackage
     if os.path.exists(MASTER_GPKG_PATH):

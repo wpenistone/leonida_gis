@@ -139,7 +139,16 @@ def format_geojson_file(filepath):
     for idx, feat in enumerate(features, start=1):
         geom = feat.get("geometry")
         props = dict(feat.get("properties", {}))
-        
+
+        # Self-heal OGR FID shadowing: if a QGIS save dropped properties.id
+        # (top-level "id" shadows the attribute on read), restore it from the
+        # surviving FID before the top-level id is stripped below. Genuinely
+        # new features (no usable FID) fall through to the max+1 assignment.
+        if props.get("id") is None:
+            fid = feat.get("id")
+            if isinstance(fid, int) and not isinstance(fid, bool):
+                props["id"] = fid
+
         # Round coordinates and deduplicate consecutive identical vertices
         if geom and "coordinates" in geom:
             rounded = round_coords(geom["coordinates"], precision=2)
@@ -181,16 +190,19 @@ def format_geojson_file(filepath):
                 props["ref_id"] = new_ref
                 seen_refs.add(new_ref)
 
-        # Deterministically sort keys
-        feat_id = feat.get("id") or props.get("ref_id") or props.get("id")
+        # NOTE: never write a top-level "id" member. The OGR GeoJSON driver
+        # maps a top-level "id" to the OGR FID, which shadows the "id"
+        # attribute in properties on read; QGIS then drops properties.id on
+        # save (observed: 195 roads lost properties.id in one edit session,
+        # and every new road evaluated to the same maximum("id")+1 default).
+        # The pipeline (validate.py, derived builds, restrictions) keys on
+        # properties.id / properties.ref_id only, so a top-level id is pure
+        # liability. OGR assigns in-memory FIDs when none is stored.
         sorted_feat = {
             "type": feat.get("type", "Feature"),
-            "id": feat_id,
             "properties": sort_dict_keys(props),
             "geometry": sort_dict_keys(geom)
         }
-        if sorted_feat["id"] is None:
-            del sorted_feat["id"]
             
         formatted_features.append(sorted_feat)
 

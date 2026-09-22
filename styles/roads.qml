@@ -388,7 +388,7 @@
               <Option type="Map" name="properties">
                 <Option type="Map" name="outlineColor">
                   <Option type="bool" name="active" value="true"/>
-                  <Option type="QString" name="expression" value="CASE&#xa;  WHEN &quot;highway&quot; IN ('motorway', 'motorway_link') THEN '#dc2a67'&#xa;  WHEN &quot;highway&quot; IN ('trunk', 'trunk_link') THEN '#c84e2f'&#xa;  WHEN &quot;highway&quot; IN ('primary', 'primary_link') THEN '#a06b00'&#xa;  WHEN &quot;highway&quot; IN ('secondary', 'secondary_link') THEN '#707d05'&#xa;  WHEN &quot;highway&quot; IN ('tertiary', 'tertiary_link') THEN '#8f8f8f'&#xa;  WHEN &quot;highway&quot; IN ('residential', 'unclassified', 'road') THEN '#bbbbbb'&#xa;  WHEN &quot;highway&quot; = 'living_street' THEN '#bbbbbb'&#xa;  WHEN &quot;highway&quot; = 'pedestrian' THEN '#999999'&#xa;  WHEN &quot;highway&quot; = 'service' THEN '#cfcfcf'&#xa;  ELSE '#00000000'&#xa;END"/>
+                  <Option type="QString" name="expression" value="CASE&#xa;  WHEN &quot;highway&quot; IN ('motorway', 'motorway_link') THEN '#dc2a67'&#xa;  WHEN &quot;highway&quot; IN ('trunk', 'trunk_link') THEN '#c84e2f'&#xa;  WHEN &quot;highway&quot; IN ('primary', 'primary_link') THEN '#a06b00'&#xa;  WHEN &quot;highway&quot; IN ('secondary', 'secondary_link') THEN '#707d05'&#xa;  WHEN &quot;highway&quot; IN ('tertiary', 'tertiary_link') THEN '#8f8f8f'&#xa;  WHEN &quot;highway&quot; IN ('residential', 'unclassified', 'road') THEN '#bbbbbb'&#xa;  WHEN &quot;highway&quot; = 'living_street' THEN '#bbbbbb'&#xa;  WHEN &quot;highway&quot; = 'pedestrian' THEN '#999999'&#xa;  WHEN &quot;highway&quot; = 'service' THEN '#bbbbbb'&#xa;  ELSE '#00000000'&#xa;END"/>
                   <Option type="int" name="type" value="3"/>
                 </Option>
                 <Option type="Map" name="outlineWidth">
@@ -586,7 +586,7 @@
               <Option type="Map" name="properties">
                 <Option type="Map" name="outlineColor">
                   <Option type="bool" name="active" value="true"/>
-                  <Option type="QString" name="expression" value="CASE&#xa;  WHEN &quot;highway&quot; IN ('motorway', 'motorway_link') THEN '#dc2a67'&#xa;  WHEN &quot;highway&quot; IN ('trunk', 'trunk_link') THEN '#c84e2f'&#xa;  WHEN &quot;highway&quot; IN ('primary', 'primary_link') THEN '#a06b00'&#xa;  WHEN &quot;highway&quot; IN ('secondary', 'secondary_link') THEN '#707d05'&#xa;  WHEN &quot;highway&quot; IN ('tertiary', 'tertiary_link') THEN '#8f8f8f'&#xa;  WHEN &quot;highway&quot; IN ('residential', 'unclassified', 'road') THEN '#999999'&#xa;  WHEN &quot;highway&quot; IN ('living_street', 'pedestrian') THEN '#999999'&#xa;  WHEN &quot;highway&quot; = 'service' THEN '#aaaaaa'&#xa;  WHEN &quot;highway&quot; = 'track' THEN '#996600'&#xa;  ELSE '#999999'&#xa;END"/>
+                  <Option type="QString" name="expression" value="CASE&#xa;  WHEN &quot;highway&quot; IN ('motorway', 'motorway_link') THEN '#dc2a67'&#xa;  WHEN &quot;highway&quot; IN ('trunk', 'trunk_link') THEN '#c84e2f'&#xa;  WHEN &quot;highway&quot; IN ('primary', 'primary_link') THEN '#a06b00'&#xa;  WHEN &quot;highway&quot; IN ('secondary', 'secondary_link') THEN '#707d05'&#xa;  WHEN &quot;highway&quot; IN ('tertiary', 'tertiary_link') THEN '#8f8f8f'&#xa;  WHEN &quot;highway&quot; IN ('residential', 'unclassified', 'road') THEN '#bbbbbb'&#xa;  WHEN &quot;highway&quot; IN ('living_street', 'pedestrian') THEN '#bbbbbb'&#xa;  WHEN &quot;highway&quot; = 'service' THEN '#bbbbbb'&#xa;  WHEN &quot;highway&quot; = 'track' THEN '#996600'&#xa;  ELSE '#999999'&#xa;END"/>
                   <Option type="int" name="type" value="3"/>
                 </Option>
                 <Option type="Map" name="outlineWidth">
@@ -640,7 +640,7 @@
                 </Option>
                 <Option type="Map" name="outlineColor">
                   <Option type="bool" name="active" value="true"/>
-                  <Option type="QString" name="expression" value="CASE&#xa;  WHEN &quot;highway&quot; IN ('motorway', 'motorway_link') THEN '#f1b6c0'&#xa;  WHEN &quot;highway&quot; IN ('trunk', 'trunk_link') THEN '#fcd2c4'&#xa;  WHEN &quot;highway&quot; IN ('primary', 'primary_link') THEN '#fde5c4'&#xa;  WHEN &quot;highway&quot; IN ('secondary', 'secondary_link') THEN '#fafcd4'&#xa;  WHEN &quot;highway&quot; IN ('tertiary', 'tertiary_link') THEN '#ffffff'&#xa;  WHEN &quot;highway&quot; IN ('residential', 'unclassified', 'road') THEN '#f2f2f2'&#xa;  WHEN &quot;highway&quot; = 'living_street' THEN '#f5f5f5'&#xa;  WHEN &quot;highway&quot; = 'pedestrian' THEN '#e8e8ef'&#xa;  WHEN &quot;highway&quot; = 'service' THEN '#f5f5f5'&#xa;  WHEN &quot;highway&quot; = 'track' THEN '#996600'&#xa;  WHEN &quot;highway&quot; IN ('footway', 'path', 'steps') THEN '#fa8072'&#xa;  WHEN &quot;highway&quot; = 'cycleway' THEN '#0000ff'&#xa;  ELSE '#f2f2f2'&#xa;END"/>
+                  <Option type="QString" name="expression" value="CASE&#xa;  WHEN &quot;highway&quot; IN ('motorway', 'motorway_link') THEN '#f1b6c0'&#xa;  WHEN &quot;highway&quot; IN ('trunk', 'trunk_link') THEN '#fcd2c4'&#xa;  WHEN &quot;highway&quot; IN ('primary', 'primary_link') THEN '#fde5c4'&#xa;  WHEN &quot;highway&quot; IN ('secondary', 'secondary_link') THEN '#fafcd4'&#xa;  WHEN &quot;highway&quot; IN ('tertiary', 'tertiary_link') THEN '#ffffff'&#xa;  WHEN &quot;highway&quot; IN ('residential', 'unclassified', 'road') THEN '#f2f2f2'&#xa;  WHEN &quot;highway&quot; = 'living_street' THEN '#f5f5f5'&#xa;  WHEN &quot;highway&quot; = 'pedestrian' THEN '#e8e8ef'&#xa;  WHEN &quot;highway&quot; = 'service' THEN '#f2f2f2'&#xa;  WHEN &quot;highway&quot; = 'track' THEN '#996600'&#xa;  WHEN &quot;highway&quot; IN ('footway', 'path', 'steps') THEN '#fa8072'&#xa;  WHEN &quot;highway&quot; = 'cycleway' THEN '#0000ff'&#xa;  ELSE '#f2f2f2'&#xa;END"/>
                   <Option type="int" name="type" value="3"/>
                 </Option>
                 <Option type="Map" name="outlineWidth">
@@ -756,12 +756,14 @@
   WHEN "highway" = 'trunk' THEN 9
   WHEN "highway" = 'primary' AND coalesce(to_string("link"), '') NOT IN ('yes', '1') THEN 8
   WHEN "highway" = 'primary' THEN 7
-  WHEN "highway" = 'secondary' THEN 6
-  WHEN "highway" = 'tertiary' THEN 5
-  WHEN "highway" IN ('residential', 'unclassified', 'road') THEN 4
-  WHEN "highway" IN ('living_street', 'pedestrian') THEN 3
-  WHEN "highway" = 'service' THEN 2
-  ELSE 1
+  WHEN "highway" = 'secondary' AND coalesce(to_string("link"), '') NOT IN ('yes', '1') THEN 6
+  WHEN "highway" = 'secondary' THEN 5
+  WHEN "highway" = 'tertiary' AND coalesce(to_string("link"), '') NOT IN ('yes', '1') THEN 4
+  WHEN "highway" = 'tertiary' THEN 3
+  WHEN "highway" IN ('residential', 'unclassified', 'road') THEN 2
+  WHEN "highway" IN ('living_street', 'pedestrian') THEN 1
+  WHEN "highway" = 'service' THEN 0
+  ELSE -1
 END</orderByClause>
     </orderby>
   </renderer-v2>
@@ -801,31 +803,16 @@ END</orderByClause>
                 <Option type="QString" name="Motorway" value="motorway"/>
               </Option>
               <Option type="Map">
-                <Option type="QString" name="Motorway Link" value="motorway_link"/>
-              </Option>
-              <Option type="Map">
                 <Option type="QString" name="Trunk" value="trunk"/>
-              </Option>
-              <Option type="Map">
-                <Option type="QString" name="Trunk Link" value="trunk_link"/>
               </Option>
               <Option type="Map">
                 <Option type="QString" name="Primary" value="primary"/>
               </Option>
               <Option type="Map">
-                <Option type="QString" name="Primary Link" value="primary_link"/>
-              </Option>
-              <Option type="Map">
                 <Option type="QString" name="Secondary" value="secondary"/>
               </Option>
               <Option type="Map">
-                <Option type="QString" name="Secondary Link" value="secondary_link"/>
-              </Option>
-              <Option type="Map">
                 <Option type="QString" name="Tertiary" value="tertiary"/>
-              </Option>
-              <Option type="Map">
-                <Option type="QString" name="Tertiary Link" value="tertiary_link"/>
               </Option>
               <Option type="Map">
                 <Option type="QString" name="Unclassified" value="unclassified"/>
@@ -975,20 +962,11 @@ END</orderByClause>
       </editWidget>
     </field>
     <field name="oneway" configurationFlags="NoFlag">
-      <editWidget type="ValueMap">
+      <editWidget type="CheckBox">
         <config>
           <Option type="Map">
-            <Option type="List" name="map">
-              <Option type="Map">
-                <Option type="QString" name="Two-Way" value="no"/>
-              </Option>
-              <Option type="Map">
-                <Option type="QString" name="One-Way (Forward)" value="yes"/>
-              </Option>
-              <Option type="Map">
-                <Option type="QString" name="One-Way (Reverse)" value="-1"/>
-              </Option>
-            </Option>
+            <Option type="QString" name="CheckedState" value="yes"/>
+            <Option type="QString" name="UncheckedState" value="no"/>
           </Option>
         </config>
       </editWidget>

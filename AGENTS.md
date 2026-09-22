@@ -113,11 +113,12 @@ leonida_gis/
 * `admin_level=10`: 92 Administrative Sections (`place=suburb`, `place=neighbourhood`, `place=locality`, `place=island`, `place=islet`).
 
 ### 5.2 Road Network (`layers/roads.geojson`)
-* **Highway Classes (`highway=*`):** `motorway`, `motorway_link`, `trunk`, `trunk_link`, `primary`, `primary_link`, `secondary`, `secondary_link`, `tertiary`, `tertiary_link`, `unclassified`, `residential`, `living_street`, `service`, `track`, `pedestrian`, `footway`, `cycleway`.
-* **Flow & Directionality:**
-  * `oneway="yes"`: Digitizing direction ($v_0 \to v_n$). Forward chevrons rendered in QGIS.
-  * `oneway="-1"`: Opposing digitizing direction ($v_n \to v_0$). Reverse chevrons rendered.
+* **Highway Classes (`highway=*`):** `motorway`, `trunk`, `primary`, `secondary`, `tertiary`, `unclassified`, `residential`, `living_street`, `service`, `track`, `pedestrian`, `footway`, `cycleway`.
+* **Link Ramps (`link="yes"` checkbox):** Slip roads and connector ramps keep the base `highway` class plus `link="yes"` (links exist only for `motorway`, `trunk`, `primary`, `secondary`, `tertiary`). The deprecated OSM `*_link` suffixes (`motorway_link`, …) are rejected by the validator; canonical `*_link` values are produced only at publication time (`scripts/04_build_publication.py`).
+* **Flow & Directionality (`oneway` checkbox):**
+  * `oneway="yes"`: One-way flow in the digitizing direction ($v_0 \to v_n$). Forward chevrons rendered in QGIS.
   * `oneway="no"` / `null`: Two-way bidirectional traffic.
+  * Reverse flow is drawn by flipping the line direction, never `oneway="-1"` (rejected by the validator).
   * `junction="roundabout"`: Counter-clockwise closed loop with `oneway=yes`.
 * **Structural Attributes:** `lanes` (int), `bridge="yes"` (`layer=1`), `tunnel="yes"` (`layer=-1`), `surface` (`asphalt`, `concrete`, `gravel`, `dirt`), `maxspeed` (mph int), `name`, `ref`.
 * **Identifiers:** Unique integer `id`, prefixed `ref_id` (`R_0001` .. `R_####`).

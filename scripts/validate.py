@@ -37,11 +37,26 @@ COUNTY_SLUG_MAP = {
 }
 
 HIGHWAY_VALUES = {
-    "motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link",
-    "secondary", "secondary_link", "tertiary", "tertiary_link", "unclassified",
+    "motorway", "trunk", "primary",
+    "secondary", "tertiary", "unclassified",
     "residential", "living_street", "service", "track", "pedestrian",
     "footway", "cycleway"
 }
+
+# Deprecated OSM985:_link suffixes. Project convention stores the base class
+# in `highway` plus the `link` checkbox (e.g. highway="motorway" + link="yes");
+# canonical OSM `*_link` values are produced only at publication time
+# (scripts/04_build_publication.py).
+DEPRECATED_LINK_VALUES = {
+    "motorway_link": "motorway",
+    "trunk_link": "trunk",
+    "primary_link": "primary",
+    "secondary_link": "secondary",
+    "tertiary_link": "tertiary",
+}
+
+# OSM defines link ramps only for these five classes.
+LINKABLE_HIGHWAYS = {"motorway", "trunk", "primary", "secondary", "tertiary"}
 
 RAILWAY_VALUES = {"rail", "light_rail", "subway", "tram", "monorail"}
 RAIL_SERVICE_VALUES = {"mainline", "branch", "yard", "siding", "spur", "crossover"}
@@ -143,15 +158,30 @@ def check_bounds(geom, layer_name, label, report, skip=False):
 
 def validate_roads(props, layer_name, label, report):
     hw = props.get("highway")
-    if hw not in HIGHWAY_VALUES:
+    if hw in DEPRECATED_LINK_VALUES:
+        report.error(layer_name,
+                     f"{label}: deprecated highway value '{hw}': use "
+                     f"highway='{DEPRECATED_LINK_VALUES[hw]}' + link='yes'")
+    elif hw not in HIGHWAY_VALUES:
         report.error(layer_name, f"{label}: invalid highway value '{hw}'")
+    link = props.get("link")
+    if link is not None and link not in ("yes", "no"):
+        report.error(layer_name, f"{label}: invalid link value '{link}' (expected 'yes'/'no')")
+    if link == "yes" and hw not in LINKABLE_HIGHWAYS:
+        report.error(layer_name,
+                     f"{label}: link='yes' on non-linkable highway class '{hw}' "
+                     f"(links exist only for {sorted(LINKABLE_HIGHWAYS)})")
     oneway = props.get("oneway")
-    if oneway not in (None, "yes", "no", "-1", "1", "0", "true", "false", "reversible"):
+    if oneway in ("-1", "1", "0", "true", "false", "reversible"):
+        report.error(layer_name,
+                     f"{label}: deprecated oneway value '{oneway}': one-way flow is "
+                     f"a yes/no checkbox (reverse flow = flip the digitizing direction)")
+    elif oneway not in (None, "yes", "no"):
         report.error(layer_name, f"{label}: invalid oneway value '{oneway}'")
     junction = props.get("junction")
     if junction not in (None, "roundabout"):
         report.error(layer_name, f"{label}: invalid junction value '{junction}'")
-    if junction == "roundabout" and oneway not in ("yes", "1", "true"):
+    if junction == "roundabout" and oneway != "yes":
         report.warn(layer_name, f"{label}: roundabout without oneway=yes")
     surface = props.get("surface")
     if surface not in (None, "asphalt", "concrete", "paved", "unpaved", "gravel", "dirt"):

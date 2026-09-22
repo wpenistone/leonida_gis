@@ -152,19 +152,19 @@ Polygons defining zoning, natural landcover, sports amenities, public institutio
 | Highway Value | Functional Class | Casing Hex | Fill Hex | Casing Width | Fill Width |
 |---|---|---|---|---|---|
 | `highway=motorway` | Interstate Freeways | `#dc2a67` | `#e892a2` | `2.00 mm` | `1.40 mm` |
-| `highway=motorway_link` | Freeway Ramps & Slip Roads | `#dc2a67` | `#e892a2` | `1.50 mm` | `1.00 mm` |
+| `highway=motorway` + `link=yes` | Freeway Ramps & Slip Roads | `#dc2a67` | `#e892a2` | `1.50 mm` | `1.00 mm` |
 | `highway=trunk` | High-Speed Expressways | `#c84e2f` | `#f9b29c` | `1.80 mm` | `1.30 mm` |
-| `highway=trunk_link` | Expressway Ramps | `#c84e2f` | `#f9b29c` | `1.30 mm` | `0.90 mm` |
+| `highway=trunk` + `link=yes` | Expressway Ramps | `#c84e2f` | `#f9b29c` | `1.30 mm` | `0.90 mm` |
 | `highway=primary` | Major Arterials (Ocean Dr) | `#a06b00` | `#fcd6a4` | `1.60 mm` | `1.15 mm` |
-| `highway=primary_link` | Arterial Slip Turns | `#a06b00` | `#fcd6a4` | `1.20 mm` | `0.80 mm` |
+| `highway=primary` + `link=yes` | Arterial Slip Turns | `#a06b00` | `#fcd6a4` | `1.20 mm` | `0.80 mm` |
 | `highway=secondary` | City Collector Streets | `#707d05` | `#f7fabf` | `1.40 mm` | `0.95 mm` |
-| `highway=secondary_link` | Collector Slip Lanes | `#707d05` | `#f7fabf` | `1.05 mm` | `0.70 mm` |
+| `highway=secondary` + `link=yes` | Collector Slip Lanes | `#707d05` | `#f7fabf` | `1.05 mm` | `0.70 mm` |
 | `highway=tertiary` | Neighborhood Connectors | `#8f8f8f` | `#ffffff` | `1.20 mm` | `0.80 mm` |
-| `highway=tertiary_link` | Sub-collector Links | `#8f8f8f` | `#ffffff` | `0.90 mm` | `0.60 mm` |
+| `highway=tertiary` + `link=yes` | Sub-collector Links | `#8f8f8f` | `#ffffff` | `0.90 mm` | `0.60 mm` |
 | `highway=unclassified` | Rural Through-Roads | `#c6c6c6` | `#ffffff` | `1.05 mm` | `0.70 mm` |
 | `highway=residential` | Neighborhood Streets | `#c6c6c6` | `#ffffff` | `1.05 mm` | `0.70 mm` |
 | `highway=living_street` | Pedestrian-Priority Streets | `#c6c6c6` | `#ededed` | `0.95 mm` | `0.60 mm` |
-| `highway=service` | Driveways & Parking Aisles | `#cfcfcf` | `#ffffff` | `0.80 mm` | `0.50 mm` |
+| `highway=service` | Driveways & Parking Aisles | `#bbbbbb` | `#ffffff` | `0.80 mm` | `0.50 mm` |
 | `highway=track` | Unpaved Dirt / Farm Roads | None | `#996600` (dash)| — | `0.55 mm` |
 | `highway=pedestrian` | Pedestrian Plazas | `#999999` | `#dddde8` | `0.95 mm` | `0.60 mm` |
 | `highway=footway` | Walkways & Sidewalks | None | `#fa8072` (dash)| — | `0.45 mm` |
@@ -174,11 +174,11 @@ Polygons defining zoning, natural landcover, sports amenities, public institutio
 
 | Tag Key | Allowed Values | Rendering & Behavioral Effect |
 |---|---|---|
-| `oneway` | `"yes"`, `"1"`, `"true"` | Forward one-way flow ($v_0 \to v_n$). QGIS displays forward chevron arrows along the road center line at $20\text{ mm}$ intervals. |
-| `oneway` | `"-1"` | Reverse one-way flow ($v_n \to v_0$). QGIS displays reverse chevron arrows pointing backward ($180^\circ$). |
-| `oneway` | `"no"`, `"0"`, `"false"`, `NULL` | Bidirectional two-way traffic. No arrows. |
-| `oneway` | `"reversible"` | Reversible lanes (e.g. tidal flow or hurricane evacuation routes). |
+| `oneway` | `"yes"` | One-way flow in the digitizing direction ($v_0 \to v_n$). QGIS displays forward chevron arrows along the road center line. Reverse flow is drawn by flipping the line direction, never `oneway=-1`. |
+| `oneway` | `"no"`, `NULL` | Bidirectional two-way traffic. No arrows. |
 | `junction` | `"roundabout"` | Roundabout ring. Must be digitized counter-clockwise as a closed loop. Implies `oneway=yes`. |
+| `link` | `"yes"` | Slip road / connector ramp. Keeps the base `highway` class (`motorway`, `trunk`, `primary`, `secondary`, `tertiary` only); rendered with narrow ramp casing. Canonical OSM `*_link` values are produced only at publication time. |
+| `link` | `"no"`, `NULL` | Ordinary mainline road, not a ramp. |
 
 ### 3.3 Lane & Capacity Attributes
 

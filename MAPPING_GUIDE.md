@@ -51,7 +51,7 @@ Digitizing new road corridors from aerial basemap imagery is straightforward and
    * Instead of blank or raw free-form typing, QGIS opens the customized attribute form template.
    * You only need to pick your options from the dropdown selectors:
      * **Highway Class**: Pick the functional tier (e.g. `motorway`, `primary`, `secondary`, `residential`).
-     * **One-Way Flow**: Pick `Two-Way`, `One-Way (Forward)`, or `One-Way (Reverse)`.
+     * **One-Way Flow**: Tick the checkbox for one-way (`yes`), leave unticked for two-way (`no`). Reverse flow is drawn by flipping the line direction.
      * **Bridge / Tunnel**: Pick structure state (`No`, `Yes`, `Viaduct`, `Culvert`).
      * **Speed Limit** & **Surface**: Select posted speed and paving material.
    * `Road ID` and `Reference ID` (`R_####`) are calculated automatically. Click **OK** to save the feature.
