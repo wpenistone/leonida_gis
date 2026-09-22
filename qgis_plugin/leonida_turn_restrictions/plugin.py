@@ -157,7 +157,9 @@ class RestrictionStore:
 
         feature = {
             "type": "Feature",
-            "id": clean_props["id"],
+            # NOTE: no top-level "id" member. The OGR GeoJSON driver maps it to
+            # the volatile FID, shadowing properties.id on read (see roads
+            # repair); identity lives in properties.id only.
             "properties": self._sort_keys(clean_props),
             "geometry": self._sort_keys({
                 "type": "Point",
@@ -169,8 +171,7 @@ class RestrictionStore:
                              if f.get("properties", {}).get("from_way") == clean_props["from_way"]
                              and f.get("properties", {}).get("to_way") == clean_props["to_way"]), None)
         if existing_idx is not None:
-            feature["id"] = features[existing_idx].get("properties", {}).get("id", clean_props["id"])
-            feature["properties"]["id"] = feature["id"]
+            feature["properties"]["id"] = features[existing_idx].get("properties", {}).get("id", clean_props["id"])
             features[existing_idx] = feature
         else:
             features.append(feature)
